@@ -67,5 +67,5 @@ CREATE TABLE IF NOT EXISTS audit_events (
  entity_type TEXT NOT NULL, entity_id TEXT, metadata JSONB NOT NULL DEFAULT '{}', created_at TIMESTAMPTZ DEFAULT now()
 );
 `;
-try { await q(schema); console.log('RouteSphere schema migrated'); }
+try { await q('CREATE SCHEMA IF NOT EXISTS routesphere'); await q(schema); console.log('RouteSphere schema migrated'); }
 finally { await pool.end(); }
