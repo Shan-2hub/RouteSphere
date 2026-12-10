@@ -106,6 +106,6 @@ app.patch('/api/v1/agent/proposals/:id/review',auth,allow('fleet_admin'),asyncRo
 app.use((err,req,res,next)=>{if(err instanceof z.ZodError)return res.status(400).json({error:{message:'Validation failed',details:err.issues.map(x=>({path:x.path,message:x.message}))},requestId:req.id});const status=err.status||500;console.error(JSON.stringify({level:'error',requestId:req.id,message:err.message,code:err.code}));res.status(status).json({error:{message:status<500?err.message:'Internal server error'},requestId:req.id});});
 const port=Number(process.env.PORT||4210);const server=app.listen(port,()=>console.log(`RouteSphere API listening on ${port}`));
 const redis=new Redis(process.env.REDIS_URL||'redis://localhost:6379',{maxRetriesPerRequest:null,lazyConnect:true});let notificationQueue;
-try{await redis.connect();notificationQueue=new Queue('notifications',{connection:redis});console.log('Notification queue ready');}catch(e){console.warn('Queue unavailable; core API remains available');}
+try{await redis.connect();notificationQueue=new Queue('notifications',{connection:redis,prefix:'routesphere'});console.log('Notification queue ready');}catch(e){console.warn('Queue unavailable; core API remains available');}
 async function shutdown(){server.close();try{await notificationQueue?.close();await redis.quit();}catch{}await pool.end();process.exit(0);}
 process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);
