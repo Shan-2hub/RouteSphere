@@ -9,7 +9,7 @@ import { z } from 'zod';
 import swaggerUi from 'swagger-ui-express';
 import { q, pool } from './db.js';
 import { auth, allow, register, login, persistRefresh, rotateRefresh } from './auth.js';
-const app=express(); app.disable('x-powered-by'); app.use(helmet()); app.use(cors({origin:process.env.CORS_ORIGIN||'http://localhost:3210'}));
+const app=express(); app.disable('x-powered-by'); app.use(helmet()); const allowedOrigins=(process.env.CORS_ORIGIN||'http://localhost:3210').split(',').map(x=>x.trim()).filter(Boolean); app.use(cors({origin:(origin,callback)=>{if(!origin||allowedOrigins.includes(origin))return callback(null,true);return callback(new Error('Origin not allowed by CORS'));}}));
 app.use(express.json({limit:'1mb'})); app.use((req,res,next)=>{req.id=crypto.randomUUID();res.setHeader('X-Request-ID',req.id);next();});
 import crypto from 'node:crypto';
 app.use('/api/v1/auth',rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:true,legacyHeaders:false}));
