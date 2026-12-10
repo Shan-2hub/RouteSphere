@@ -1,0 +1,10 @@
+{
+ "info":{"name":"RouteSphere API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "variable":[{"key":"baseUrl","value":"http://localhost:4210/api/v1"},{"key":"token","value":""}],
+ "item":[
+  {"name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Operations Admin\",\"email\":\"admin@example.test\",\"password\":\"ChangeThisPassword123!\"}"},"url":"{{baseUrl}}/auth/register"}},
+  {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"admin@example.test\",\"password\":\"ChangeThisPassword123!\"}"},"url":"{{baseUrl}}/auth/login"}},
+  {"name":"Dashboard","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/dashboard"}},
+  {"name":"List shipments","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/shipments"}}
+ ]
+}
